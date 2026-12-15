@@ -11,11 +11,13 @@ profile, home screen, settings (language, theme, text size). Every member belong
 3. Copy `.env.example` to `.env.local`
 4. `npm run dev` and open http://localhost:3000
 
-## Deploy (Vercel)
-1. Upload this folder to GitHub (do **not** upload `node_modules`, `.next` or `.env.local`).
-2. On vercel.com choose **Add New → Project**, import the GitHub repository.
-3. Add two **Environment Variables**: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (values are in `.env.example`).
-4. Press **Deploy**.
+## Deploy on GitHub Pages (no other account needed)
+1. Upload this folder to a **public** GitHub repository (include the `.github` folder; never upload `node_modules`, `.next`, `out` or `.env.local`).
+2. In the repository open **Settings -> Pages**, and under **Build and deployment** set **Source** to **GitHub Actions**.
+3. Open the **Actions** tab. The workflow "Deploy to GitHub Pages" runs by itself after each upload (about 2 minutes).
+4. Your app is at `https://<your-username>.github.io/<repository-name>/`.
+
+The workflow file is `.github/workflows/deploy.yml`. It contains only the public Supabase URL and public key.
 
 ## Supabase
 Run `supabase/001_phase1_places_members.sql` once in the Supabase SQL Editor, and turn **off** "Confirm email"

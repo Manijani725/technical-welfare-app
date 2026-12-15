@@ -1,10 +1,10 @@
-const securityHeaders = [
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "DENY" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)" }
-];
+// Static export for GitHub Pages. NEXT_PUBLIC_BASE_PATH is "/<repository-name>" on GitHub Pages.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export default {
   reactStrictMode: true,
-  async headers() { return [{ source: "/(.*)", headers: securityHeaders }]; }
+  output: "export",
+  trailingSlash: true,
+  basePath,
+  assetPrefix: basePath || undefined,
+  images: { unoptimized: true }
 };
